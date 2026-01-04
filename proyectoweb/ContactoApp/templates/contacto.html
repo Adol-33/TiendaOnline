@@ -1,0 +1,18 @@
+{% extends 'ProyectoWebApp/base.html' %}
+
+{% block content %}
+
+<div class="contenedorFormulario contacto-form">
+    <form action="" method="post">
+    {% csrf_token %}
+    <table style="color: white; margin: 20px auto;" >{{ formulario_contacto.as_table }}</table>
+    <button type="submit" style="margin: 20px auto; display: block; width: 120px;">Enviar</button>
+    </form>
+</div>
+
+<p style="color: white; text-align: center; margin-top: 10px;">{{request.POST}}</p>
+<p style="color: white; text-align: center; margin-top: 10px;">{{ mensaje_exito }}</p>
+{% comment %}
+<div class="contacto-form">{{ formulario_contacto }}</div>
+{% endcomment %}
+{% endblock %}

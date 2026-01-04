@@ -1,0 +1,60 @@
+{% load humanize %}
+
+<!-- Tabla del carro de compras -->
+<table class= "table table-striped table-bordered" style="color: white; width: 100%;">
+    <thead>
+        <tr>
+            <!-- Encabezado del carro -->
+            <th colspan="3" class="text-center">Carro de Compras</th>
+
+        </tr>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Suma</th>
+
+        </tr>
+    </thead>
+
+
+<!-- Cuerpo del carro -->
+    <tbody>
+        {% if request.session.carro.items %}
+            {% for key, value in request.session.carro.items %}
+                <tr>
+                    <td>{{ value.nombre }}</td>
+                    <td style="text-align: center;">{{ value.cantidad }}</td>
+                    <td><a href="{% url 'CarroApp:agregar_producto' value.producto_id %}" class="btn btn-success btn-sm">+</a>
+                        <a href="{% url 'CarroApp:restar_producto' value.producto_id %}" class="btn btn-danger btn-sm">-</a>
+                        <br>{{ value.precio|intcomma }} $</br>
+                    </td>
+
+                </tr>
+            {% endfor %}
+        {% else %}
+            <!-- Mensaje si el carro está vacío -->
+            <tr>
+                <td colspan="3" class="text-center">El carro está vacío.</td>
+            </tr>
+        {% endif %}
+        <!-- Total del carro -->
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" style="text-align: left;"><strong>Total: {{  importe_total_carro|intcomma }} $</strong></td>
+                        </tr>
+
+                        <!-- Botón para hacer pedido si hay items en el carro -->
+                        {% if request.session.carro.items %}
+                        <tr>
+                            <td colspan="3" style="text-align: center;">
+                                <a href= "{% url 'procesar_pedidos' %}" class="btn btn-success btn-sm">Hacer Pedido</a>
+
+                            </td>
+
+
+                        </tr>
+                        {% endif %}
+                    </tfoot>
+    </tbody>
+<!-- Fin de la tabla del carro de compras -->
+</table>

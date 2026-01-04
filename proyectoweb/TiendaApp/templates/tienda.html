@@ -1,0 +1,49 @@
+{% extends 'ProyectoWebApp/base.html' %}
+
+{% load humanize %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="container"><!-- .container -->
+    <div style="float:right;">
+
+        {% include "carro/widget.html" %}
+
+    </div>
+
+    <div class="row"><!-- .row -->
+
+        {% for producto in productos %}
+
+        <div class="col-md-3 mb-4 d-flex"><!-- .col-md-3 mb-4 d-flex -->
+
+            <div class="card flex-fill" style="margin: 5px auto;">
+
+                <img src="{{ producto.imagen.url }}" class="card-img-top">
+                <div class="card-body text-center"><!-- .card-body text-center -->
+
+                <h6 class="card-title">{{ producto.nombre }}</h6>
+                    <p class="card-text">Precio: {{ producto.precio|intcomma }}&nbsp;$</p>
+
+                    <div><h6 style="color: black;">Descripción: {{ producto.descripcion }}</h6></div>
+
+                </div><!-- .card-body text-center -->
+
+                    <div class="card-footer text-center"><!-- Botón Añadir al Carro -->
+
+                        <a href="{% url 'CarroApp:agregar_producto' producto.id %}" class="btn btn-primary " >Añadir al Carro</a>
+                    </div><!-- Fin Botón Añadir al Carro -->
+
+            </div><!-- .card flex-fill -->
+
+        </div><!-- .col-md-3 mb-4 d-flex -->
+
+        {% endfor %}
+
+    </div><!-- .row -->
+
+</div><!-- .container -->
+
+{% endblock %}

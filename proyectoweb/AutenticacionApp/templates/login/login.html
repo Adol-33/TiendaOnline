@@ -1,0 +1,18 @@
+{% extends "ProyectoWebApp/base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+    <div class="container" style="width: 75%; max-width: 300px; margin: 20px auto;">
+
+        <form method="post" action="{% url 'login_usuario' %}" style="color: white; text-align: center;">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary" style="margin-top: 8px; width: 100%;">
+                Iniciar sesión
+            </button>
+        </form>
+    </div>
+
+{% endblock %}
